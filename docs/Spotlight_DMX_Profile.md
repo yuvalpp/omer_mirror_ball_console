@@ -64,3 +64,14 @@ When chaining multiple of these spotlights together, increment the DMX starting 
     *   *Solution:* Slow down the DMX transmission loop to **~25Hz (40ms delay between frames)**.
 *   **Grounding:** DMX over RS485 requires a common ground. If you experience random spikes even at 25Hz, ensure the ground pin of your RS485 module is tied to the ground of the DMX connector. 
 *   **Auto-Flow RS485 Modules (XY-017):** If using an automatic flow control RS485 chip, the MAB (Mark After Break) must be kept strictly to **12µs**. If it is longer, the chip drops out of TX mode and corrupts the DMX Start Code.
+
+
+## 6. Nano ESP32 + XY-017 single-fixture bench test (2026-12-26)
+
+The [tested Arduino firmware, Windows RGBW console and Hebrew hookup guide](../examples/NanoESP32_XY017_DMX_Test/README.md) are available as an independent example. The main ESP-IDF console is unchanged.
+
+- Nano D8 (GPIO17/UART2) goes to the XY-017 TTL input (normally RXD; verify the module's label). Use 3.3 V and common ground on the TTL side.
+- The cable used in the test was a three-pin DMX cable purchased on AliExpress: white wire to A+, red to B-, yellow suspected to be signal common. Verify continuity to XLR pins 3, 2 and 1 respectively with the cable disconnected before connecting; wire colors are not standardized.
+- Fixture address: A001, CH1=255, CH6=0; RGBW on CH2-5. Full DMX refresh: about 25 Hz. D8 scope measurement: 3.3 V logic, approximately 154 us BREAK, 16 us MAB and 4 us bits.
+- **Fixture-specific observation:** moving the controller cable from the nonresponding DMX IN socket to the fixture's DMX OUT socket restored full color, intensity and blackout control (confirmed by Yuval). This is not the standard connection direction. A pass-through wiring arrangement, connector fault or cable/adapter issue may explain it; root cause has not been verified. Do not connect two active transmitters to a bus.
+
