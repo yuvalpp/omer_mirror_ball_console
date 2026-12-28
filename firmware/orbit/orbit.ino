@@ -16,6 +16,8 @@
 #include <WebServer.h>
 #include <Preferences.h>
 
+struct Axis;
+
 // ---------- things you may need to change ----------
 const char* AP_NAME = "Orbit";
 #if __has_include("secrets.h")
