@@ -68,7 +68,7 @@ When chaining multiple of these spotlights together, increment the DMX starting 
 
 ## 6. Nano ESP32 + XY-017 single-fixture bench test (2026-12-26)
 
-The [tested Arduino firmware, Windows RGBW console and Hebrew hookup guide](../examples/NanoESP32_XY017_DMX_Test/README.md) are available as an independent example. The main ESP-IDF console is unchanged.
+The [tested Arduino firmware, Windows RGBW console and Hebrew hookup guide](../examples/NanoESP32_XY017_DMX_Test/README.md) are available as an independent example.
 
 - Nano D8 (GPIO17/UART2) goes to the XY-017 TTL input (normally RXD; verify the module's label). Use 3.3 V and common ground on the TTL side.
 - The cable used in the test was a three-pin DMX cable purchased on AliExpress: white wire to A+, red to B-, yellow suspected to be signal common. Verify continuity to XLR pins 3, 2 and 1 respectively with the cable disconnected before connecting; wire colors are not standardized.

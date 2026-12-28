@@ -1,0 +1,15 @@
+partdown 3
+part "Cord spool" {
+  material "PETG"
+  color "#d9603b"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.12 mm), material "ABS"
+  // Turns freely on a sleeve round the middle ceiling screw. The cord's loop goes round the screw itself, so this print carries no load.
+  sketch half on xz { body = polygon([[3.8 mm, -7.9 mm], [8 mm, -7.9 mm], [8 mm, -5.6 mm], [5.2 mm, -5.6 mm], [5.2 mm, -3.4 mm], [6.9 mm, -1.7 mm], [6.9 mm, -1.3 mm], [3.8 mm, -1.3 mm]]) }
+  body = revolve(half, axis: y)
+  // The rotor cap's lug pushes this arm.
+  sketch arm_plan on xy(-7.9 mm) { arm = rect(11.8 mm, 5 mm, center: [11.4 mm, 0], corner: 1 mm) }
+  arm = extrude(arm_plan, 2.3 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

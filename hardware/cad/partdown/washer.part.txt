@@ -1,0 +1,10 @@
+partdown 3
+part "Washer M4" {
+  material "304 stainless"
+  color "#cfd4d6"
+  bought
+  designation "M4 large washer, 12 mm outside, 1 mm thick (DIN 9021)"
+  sketch plan on xy(-1 mm) { outline = circle(d: 12 mm) - circle(d: 4.3 mm) }
+  ring = extrude(plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

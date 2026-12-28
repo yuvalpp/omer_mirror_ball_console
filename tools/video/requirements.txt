@@ -1,0 +1,4 @@
+-r ../drawings/requirements.txt
+trimesh
+embreex
+scipy

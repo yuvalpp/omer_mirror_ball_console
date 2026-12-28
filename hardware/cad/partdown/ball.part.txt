@@ -1,0 +1,49 @@
+partdown 3
+part "Mirror ball" {
+  material "Glass on plastic" (density: 300 kg/m3)
+  color "#c9d6dc"
+  bought
+  mass 300 g
+  designation "Mirror ball, 200 mm, about 300 g"
+  // rough: tile pattern and eye are typical. Measure the real ball, its cap and its eye.
+  // Flat rows of mirrors, 36 to a turn.
+  sketch row_0 on xy(-251.752 mm) { outline = ngon(36, across: 20.906 mm) }
+  sketch row_1 on xy(-247.406 mm) { outline = ngon(36, across: 61.803 mm) }
+  sketch row_2 on xy(-238.903 mm) { outline = ngon(36, across: 100.000 mm) }
+  sketch row_3 on xy(-226.614 mm) { outline = ngon(36, across: 133.826 mm) }
+  sketch row_4 on xy(-211.079 mm) { outline = ngon(36, across: 161.803 mm) }
+  sketch row_5 on xy(-192.974 mm) { outline = ngon(36, across: 182.709 mm) }
+  sketch row_6 on xy(-173.091 mm) { outline = ngon(36, across: 195.630 mm) }
+  sketch row_7 on xy(-152.300 mm) { outline = ngon(36, across: 200.000 mm) }
+  sketch row_8 on xy(-131.509 mm) { outline = ngon(36, across: 195.630 mm) }
+  sketch row_9 on xy(-111.626 mm) { outline = ngon(36, across: 182.709 mm) }
+  sketch row_10 on xy(-93.521 mm) { outline = ngon(36, across: 161.803 mm) }
+  sketch row_11 on xy(-77.986 mm) { outline = ngon(36, across: 133.826 mm) }
+  sketch row_12 on xy(-65.697 mm) { outline = ngon(36, across: 100.000 mm) }
+  sketch row_13 on xy(-57.194 mm) { outline = ngon(36, across: 61.803 mm) }
+  sketch row_14 on xy(-52.848 mm) { outline = ngon(36, across: 20.906 mm) }
+  band_0 = loft([row_0, row_1])
+  band_1 = loft([row_1, row_2])
+  band_2 = loft([row_2, row_3])
+  band_3 = loft([row_3, row_4])
+  band_4 = loft([row_4, row_5])
+  band_5 = loft([row_5, row_6])
+  band_6 = loft([row_6, row_7])
+  band_7 = loft([row_7, row_8])
+  band_8 = loft([row_8, row_9])
+  band_9 = loft([row_9, row_10])
+  band_10 = loft([row_10, row_11])
+  band_11 = loft([row_11, row_12])
+  band_12 = loft([row_12, row_13])
+  band_13 = loft([row_13, row_14])
+  // Metal cap and eye.
+  sketch cap_plan on xy(-53.300 mm) { outline = circle(d: 28 mm) }
+  cap = extrude(cap_plan, 2.4 mm)
+  eye = tube(along: spline([[0, 0, -34.30 mm], [0, 7 mm, -41.30 mm], [0, 0, -48.30 mm], [0, -7 mm, -41.30 mm], [0, 0, -34.30 mm]]), d: 2.6 mm)
+  sketch stem_plan on xy(-51.300 mm) { outline = circle(d: 7 mm) }
+  stem = extrude(stem_plan, 3.6 mm)
+  color cap "#9aa2a6"
+  color eye "#9aa2a6"
+  color stem "#9aa2a6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

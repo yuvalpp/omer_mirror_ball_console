@@ -1,0 +1,15 @@
+partdown 3
+part "Screw M3" {
+  material "304 stainless"
+  color "#cfd4d6"
+  bought
+  // One size everywhere, straight into the plastic.
+  designation "M3 x 12 pan head"
+  sketch shank_plan on xy { outline = circle(d: 2.9 mm) }
+  shank = extrude(shank_plan, 12 mm)
+  sketch head_plan on xy(-2 mm) { outline = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 2 mm)
+  sketch key_plan on head.bottom { key = ngon(6, across: 2 mm) }
+  key = cut(key_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

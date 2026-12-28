@@ -1,5 +1,0 @@
-description: "DMX Test for ESP32-S3-LCD-EV-Board"
-
-dependencies:
-  espressif/esp32_s3_lcd_ev_board:
-    version: "^4.0.3"

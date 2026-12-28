@@ -1,0 +1,49 @@
+partdown 3
+part "Drum" {
+  material "PETG"
+  color "#d8a23c"
+  made by print(walls: 4, infill: 40, layer: 0.16 mm)
+  or made by print(walls: 4, infill: 40, layer: 0.16 mm), material "ABS"
+  // Shared sizes: every other part reads its fits from here.
+  param line_r = 40 mm in 36..42 mm "Radius of the line on the drum"
+  param pulley_y = 26 mm in 24..27 mm "Pulley distance along the line"
+  param wheel_r = 5.4 mm in 5..6 mm "Pulley radius at the line"
+  param teeth: count = 114 in 108..120 "Gear teeth"
+  param pinion_teeth: count = 20 in 18..22 "Motor gear teeth"
+  param motor_a = -50 deg in -60..-40 deg "Where the turning motor sits"
+  param motor_b = 130 deg in 120..140 deg "Where the lifting motor sits"
+  let motor_r = (teeth + pinion_teeth) / 2 * 1 mm
+  let lead = 4.5 mm
+  let root = line_r - 0.4 mm
+  // Ring gear on top, module 1.
+  sketch gear_plan on xy(-20.8 mm) { outline = gear(teeth, module: 1 mm, backlash: 0.25 mm) }
+  wheel = extrude(gear_plan, 6 mm)
+  // Body that takes three lines side by side, one layer each.
+  sketch body_plan on xy(-32.4 mm) { outline = circle(r: root) }
+  body = extrude(body_plan, 11.6 mm)
+  sketch lip_plan on xy(-33.8 mm) { outline = circle(r: root + 2 mm) }
+  lip = extrude(lip_plan, 1.4 mm)
+  bore = hole(wheel.top, at: [0, 0], d: 50.7 mm)
+  // why: turned 35 degrees so that each line hole opens into a pocket, where its knot sits.
+  // Pockets from below take out plastic between six ribs.
+  sketch pocket_plan on lip.bottom {
+    pocket = stroke([32.6 mm * cos(9 deg), 32.6 mm * sin(9 deg)], arc([32.6 mm * cos(51 deg), 32.6 mm * sin(51 deg)], through: [32.6 mm * cos(30 deg), 32.6 mm * sin(30 deg)]), width: 6.4 mm)
+    pockets = spin(turn(round(pocket, 1.5 mm), 35 deg), count: 6)
+  }
+  pockets = cut(pocket_plan, depth: 14 mm)
+  // Three-start groove: 0.8 turn pays out, one more turn always stays on.
+  groove_a = cut(along: helix(d: 2 * line_r, pitch: lead, turns: 1.86, about: place(origin: [0, 0, -31.3 mm], z: [0, 0, 1], x: [cos(65 deg), sin(65 deg), 0])), d: 1 mm)
+  groove_b = cut(along: helix(d: 2 * line_r, pitch: lead, turns: 1.86, about: place(origin: [0, 0, -31.3 mm], z: [0, 0, 1], x: [cos(185 deg), sin(185 deg), 0])), d: 1 mm)
+  groove_c = cut(along: helix(d: 2 * line_r, pitch: lead, turns: 1.86, about: place(origin: [0, 0, -31.3 mm], z: [0, 0, 1], x: [cos(305 deg), sin(305 deg), 0])), d: 1 mm)
+  // Each line ends in a knot in the pocket behind these holes.
+  frame anchor = place(origin: [line_r * cos(65 deg), line_r * sin(65 deg), -31.3 mm], z: [cos(65 deg), sin(65 deg), 0])
+  anchor_a = hole(anchor, at: [0, 0], d: 1.4 mm, depth: 6 mm)
+  anchor_more = spin(anchor_a, count: 3, about: z)
+  // End stop: this arc meets a post on the pulley frame at both ends of travel. No switches needed.
+  sketch stop_plan on xy(-24 mm) {
+    stop = stroke([53.5 mm * cos(40.5 deg), 53.5 mm * sin(40.5 deg)], arc([53.5 mm * cos(94 deg), 53.5 mm * sin(94 deg)], through: [53.5 mm * cos(67 deg), 53.5 mm * sin(67 deg)]), width: 4 mm)
+  }
+  stop = extrude(stop_plan, 3.6 mm)
+  frame print_bed = place(wheel.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

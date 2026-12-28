@@ -1,0 +1,25 @@
+partdown 3
+part "Rotor" {
+  use s = part("drum.part")
+  material "PETG"
+  color "#2f8a92"
+  made by print(walls: 6, infill: 60, layer: 0.16 mm)
+  or made by print(walls: 6, infill: 60, layer: 0.16 mm), material "ABS"
+  // Ring gear for the turning motor, and a sleeve that carries the drum.
+  sketch gear_plan on xy(-14.2 mm) {
+    teeth = gear(s.teeth, module: 1 mm, backlash: 0.25 mm)
+    hollow = circle(d: 13 mm, center: [40 mm, 0])
+    outline = teeth - spin(hollow, count: 12)
+  }
+  wheel = extrude(gear_plan, 6 mm)
+  sketch sleeve_plan on xy(-34.6 mm) { outline = circle(r: 25 mm) }
+  sleeve = extrude(sleeve_plan, 21 mm)
+  bore = hole(wheel.top, at: [0, 0], d: 38 mm)
+  // The hanger's cup finds its way in here.
+  lead_in = chamfer(edges(bore, sleeve.start), 2 mm)
+  cap_screws = hole(wheel.top, at: ring(center: [0, 0], d: 44 mm, count: 6), d: 2.6 mm, depth: 9 mm)
+  frame_screws = hole(sleeve.bottom, at: ring(center: [0, 0], d: 45 mm, count: 6, start: 30 deg), d: 2.6 mm, depth: 10.5 mm)
+  frame print_bed = place(wheel.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

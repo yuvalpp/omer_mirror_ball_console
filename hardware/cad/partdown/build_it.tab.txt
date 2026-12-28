@@ -1,0 +1,416 @@
+{
+ "title": "Build it",
+ "about": "הדפסה, רכש וסדר הרכבה",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "פילמנט {material}, ‏1.75 מ״מ",
+   "parts": [
+    "base.part",
+    "drum.part",
+    "rotor.part",
+    "rotor_cap.part",
+    "pulley_frame.part",
+    "pulley.part",
+    "hanger.part",
+    "cross_pin.part",
+    "pinion.part",
+    "shell.part",
+    "cord_spool.part",
+    "cord_sleeve.part"
+   ],
+   "note": "בערך {parts.mass as mass}, ועוד רזרבה",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "חוט הרמה קלוע PE, ‏0.5 מ״מ, לפחות 20 ק״ג",
+   "note": "3 חוטים של 80 ס״מ"
+  },
+  {
+   "name": "כבל אבטחה ניילון קלוע 1.5–2 מ״מ, לפחות 45 ק״ג",
+   "note": "60 ס״מ"
+  },
+  {
+   "name": "דיבל 6×30",
+   "note": "לתקרת בטון",
+   "count": 4
+  },
+  {
+   "name": "ספק USB ‏5V 2A עם USB-A",
+   "note": "נשאר בשקע",
+   "count": 1
+  },
+  {
+   "name": "כבל USB-A לשני חוטים",
+   "note": "5V 2A, באורך עד השקע",
+   "count": 1
+  },
+  {
+   "name": "קבל 470µF, ‏10V ומעלה",
+   "count": 1
+  },
+  {
+   "name": "גומי עגול 1 מ״מ",
+   "note": "15 ס״מ, לאיסוף הרפיון של כבל האבטחה"
+  },
+  {
+   "name": "חוטי סיליקון 26AWG ושרוול מתכווץ"
+  },
+  {
+   "name": "גריז סיליקון"
+  },
+  {
+   "name": "סרט בידוד"
+  }
+ ],
+ "tools": [
+  "מפתח אלן 2 מ״מ ארוך",
+  "מלחם",
+  "מברג פיליפס",
+  "מקדחה עם מקדח 6 מ״מ",
+  "משקולות: 0.5, 10 ו-20 ק״ג"
+ ],
+ "inputs": [],
+ "before": [
+  {
+   "title": "מדוד לפני שמדפיסים",
+   "note": "מנוע, לוח הבקר, עין הכדור וקוטר הכדור.\nשונה מהמודל? עדכן את המידה ורק אז הדפס.\nתלה 20 ק״ג על עין הכדור לדקה, מעל משטח רך. העין נושאת הכול."
+  }
+ ],
+ "steps": [
+  {
+   "title": "הרכב בקר ודרייבר בבסיס",
+   "note": "הבקר מחליק לחריץ. שני ברגים מתחתיו.\nדרייבר עטוף בסרט בידוד, קשור בחוט הרמה בין שני התפסנים שלידו.\nהלחם עליו את החוטים לפי תרשים החיווט.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-z"
+    },
+    {
+     "add": "driver",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "esp32",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "board_screw_a",
+     "on": "base",
+     "from": [
+      -0.94,
+      -0.34,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "board_screw_b",
+     "on": "base",
+     "from": [
+      -0.94,
+      -0.34,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "קשור חוטים והחלק את התוף",
+   "note": "שלושה חוטים של 80 ס״מ. קשר בתוך כל כיס, ומשיכה חזקה.\nגריז סיליקון דק על השרוול.",
+   "moves": [
+    {
+     "add": "drum",
+     "on": "rotor",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "חבר גלגלות ומסגרת",
+   "note": "הבורג עוצר לפני שהוא לוחץ על הגלגלת.\nשישה ברגים, בהצלבה.",
+   "moves": [
+    {
+     "add": "pulleys",
+     "on": "pulley_frame",
+     "from": "+z"
+    },
+    {
+     "add": "pulley_screws[0]",
+     "on": "pulley_frame",
+     "from": "+z",
+     "slide": [
+      "-13 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pulley_screws[1]",
+     "on": "pulley_frame",
+     "from": "+z",
+     "slide": [
+      "6.5 mm",
+      "-11.3 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pulley_screws[2]",
+     "on": "pulley_frame",
+     "from": "+z",
+     "slide": [
+      "6.5 mm",
+      "11.3 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pulley_frame",
+     "on": "rotor",
+     "from": "-z"
+    },
+    {
+     "add": "frame_screws",
+     "on": "rotor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "סגור את הרוטור בבסיס",
+   "note": "קודם שני גלגלי השיניים הקטנים, חופשיים בחלונות השקעים. הכתף כלפי מטה.\nגריז על החרוט. מכסה מלמעלה, רוטור מלמטה.\nשישה ברגים בהצלבה. הכול מסתובב ביד.",
+   "moves": [
+    {
+     "add": "gear_a",
+     "on": "base",
+     "from": "-z",
+     "slide": [
+      "-16 mm",
+      "19 mm",
+      0
+     ]
+    },
+    {
+     "add": "gear_b",
+     "on": "base",
+     "from": "-z",
+     "slide": [
+      "16 mm",
+      "-19 mm",
+      0
+     ]
+    },
+    {
+     "add": "cap",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "rotor",
+     "on": "cap",
+     "from": "-z"
+    },
+    {
+     "add": "cap_screws",
+     "on": "cap",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "הכנס את המנועים",
+   "note": "המנוע עולה מלמטה, והציר נכנס לגלגל. הצד השטוח מול הצד השטוח.\nשני ברגים לכל מנוע. עצור כשהמנוע לא זז.\nלחץ את החוטים לתפסנים. צרוב את הקוד ובדוק כיוונים, לפי מדריך ההפעלה.",
+   "moves": [
+    {
+     "add": "motor_a",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "clamp_screw_a",
+      "clamp_screw_a2"
+     ],
+     "on": "base",
+     "from": [
+      0.64,
+      -0.77,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "motor_b",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "clamp_screw_b",
+      "clamp_screw_b2"
+     ],
+     "on": "base",
+     "from": [
+      -0.64,
+      0.77,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "תלה את המתלה על החוטים",
+   "note": "תוף במעצור התחתון, סיבוב אחד לכל חוט.\n204 מ״מ מהמסגרת לזרוע, בכל השלושה.\nבדוק על השולחן לפני התקרה.",
+   "moves": [
+    {
+     "add": "hanger",
+     "on": "pulley_frame",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "קבע את כבל האבטחה לתקרה",
+   "note": "על הבורג: דסקית, סליל עם שרוול בתוכו, דסקית.\nלולאת הכבל סביב הסליל, בין הדסקיות.\nהדק עד הסוף. הסליל חייב להסתובב. משוך ב-10 ק״ג.",
+   "moves": [
+    {
+     "add": "cord_washer_low",
+     "on": "cap",
+     "from": "+z"
+    },
+    {
+     "add": "cord_sleeve",
+     "on": "cord_washer_low",
+     "from": "+z"
+    },
+    {
+     "add": "cord_spool",
+     "on": "cord_sleeve",
+     "from": "+z"
+    },
+    {
+     "add": "cord_washer_top",
+     "on": "cord_sleeve",
+     "from": "+z"
+    },
+    {
+     "add": "cord_screw",
+     "on": "cord_sleeve",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "הרם את הבסיס לתקרה",
+   "note": "שני אנשים. כבל האבטחה עובר במרכז.\nשלושה ברגים עם דסקיות, בהצלבה.",
+   "moves": [
+    {
+     "add": "ceiling_washers",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "ceiling_screws",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "העלה את המעטפת",
+   "note": "לפני הכדור. החריץ על כבל ההזנה.\nשלושה ברגים מהצד, במפתח אלן קצר בצורת L.",
+   "moves": [
+    {
+     "add": "shell",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "shell_screws[0]",
+     "on": "shell",
+     "from": [
+      0.985,
+      0.174,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "shell_screws[1]",
+     "on": "shell",
+     "from": [
+      -0.643,
+      0.766,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "shell_screws[2]",
+     "on": "shell",
+     "from": [
+      -0.342,
+      -0.94,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "חבר את הכדור",
+   "note": "הזנה מנותקת, מתלה למטה.\nכבל האבטחה, עם הגומי שזור בו, קשור לעין: 248 מ״מ מהבורג.\nפין דרך העין, ובורג נעילה מלמעלה.",
+   "moves": [
+    {
+     "add": "ball",
+     "on": "hanger",
+     "from": "-z"
+    },
+    {
+     "add": "cross_pin",
+     "on": "hanger",
+     "from": "+x"
+    },
+    {
+     "add": "pin_screw",
+     "on": "hanger",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "cross_pin",
+  "pin_screw",
+  "cord_screw"
+ ]
+}

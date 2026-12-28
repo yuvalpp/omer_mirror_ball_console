@@ -1,0 +1,22 @@
+partdown 3
+part "Gear motor N20 with encoder" {
+  material "1018 steel"
+  color "#8b9499"
+  bought
+  mass 12 g
+  designation "N20 6 V, about 71 rpm (usually 210:1), with encoder, 3 mm D shaft"
+  // rough: 10 x 12 x 34 mm envelope and a slim round shaft. Measure yours; the real shaft is 3 mm with a flat.
+  sketch gearbox_plan on xy(-9.2 mm) { outline = rect(10 mm, 12 mm) }
+  gearbox = extrude(gearbox_plan, 9.2 mm)
+  sketch can_plan on xy(-24.6 mm) { outline = circle(d: 12 mm) & rect(10 mm, 12 mm) }
+  can = extrude(can_plan, 16 mm)
+  sketch board_plan on xy(-26.4 mm) { outline = rect(10 mm, 12 mm, corner: 1 mm) }
+  board = extrude(board_plan, 2 mm)
+  sketch disc_plan on xy(-31 mm) { outline = circle(d: 8 mm) }
+  disc = extrude(disc_plan, 5 mm)
+  sketch shaft_plan on xy(-1 mm) { outline = circle(d: 2.1 mm) }
+  shaft = extrude(shaft_plan, 10 mm)
+  color gearbox "#c8a24a"
+  color board "#2d6b4a"
+  frame axis_line = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

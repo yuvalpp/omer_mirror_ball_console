@@ -1,0 +1,17 @@
+partdown 3
+part "Rotor cap" {
+  material "PETG"
+  color "#2f8a92"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.16 mm), material "ABS"
+  // The cone that carries everything that turns. It drops into the base from the ceiling side.
+  sketch half on xz { cone = polygon([[19 mm, -1 mm], [31 mm, -1 mm], [31 mm, -2.5 mm], [26 mm, -7.5 mm], [25.4 mm, -8.2 mm], [19 mm, -8.2 mm]]) }
+  cone = revolve(half, axis: y)
+  // This lug pushes the safety cord's spool round, so the cord never twists.
+  sketch lug_plan on xy(-8.2 mm) { lug = turn(rect(5 mm, 6 mm, center: [17.5 mm, 0]), 30 deg) }
+  lug = extrude(lug_plan, 7.2 mm)
+  screws = hole(cone.top, at: ring(center: [0, 0], d: 44 mm, count: 6), d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 3 mm)
+  frame print_bed = place(cone.top, at: [0, 0])
+  frame screw_seats = spin(place(origin: [22 mm, 0, -4 mm], z: [0, 0, -1]), count: 6, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

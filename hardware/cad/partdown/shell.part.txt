@@ -1,0 +1,29 @@
+partdown 3
+part "Shell" {
+  material "PETG"
+  color "#ece8df"
+  made by print(walls: 4, infill: 20)
+  or made by print(walls: 4, infill: 20), material "ABS"
+  // One smooth cover that curves in around the ball.
+  sketch half on xz {
+    wall = path([96.2 mm, -1 mm], line([98 mm, -1 mm]), line([98 mm, -52 mm]), arc([82.5 mm, -80 mm], through: [93.86 mm, -68.02 mm]), line([81.6 mm, -78.5 mm]), arc([96.2 mm, -52 mm], through: [92.28 mm, -67.15 mm]))
+  }
+  form = revolve(half, axis: y)
+  // Leaning vents, 3 mm wide.
+  sketch vent_plan on xz {
+    vent = polygon([[-1.5 mm, -49 mm], [1.5 mm, -49 mm], [11.5 mm, -18 mm], [8.5 mm, -18 mm]], corner: 1.4 mm)
+    vents = repeat(vent, at: row(from: [0, 0], to: [2 * pi * 98 mm * 47 / 48, 0], count: 48))
+  }
+  vents = cut(vent_plan, depth: 2.6 mm, wrap: form.sides.near([98 mm, 0, -40 mm]))
+  // Three side screws into the base.
+  frame screw_a = place(origin: [98 mm * cos(10 deg), 98 mm * sin(10 deg), -9 mm], z: [cos(10 deg), sin(10 deg), 0])
+  hole_a = hole(screw_a, at: [0, 0], d: 3.4 mm, depth: 4 mm)
+  side_holes = spin(hole_a, count: 3, about: z)
+  frame screw_seats = spin(place(origin: [98 mm * cos(10 deg), 98 mm * sin(10 deg), -9 mm], z: [-cos(10 deg), -sin(10 deg), 0]), count: 3, about: z)
+  // Notch for the USB cable, open at the top so the shell slides over it.
+  frame cable = place(origin: [100 mm * cos(228 deg), 100 mm * sin(228 deg), -4 mm], z: [cos(228 deg), sin(228 deg), 0], x: [-sin(228 deg), cos(228 deg), 0])
+  sketch notch_plan on cable { notch = rect(7 mm, 12 mm, corner: 2 mm) }
+  notch = cut(notch_plan, depth: 8 mm)
+  frame print_bed = place(form.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

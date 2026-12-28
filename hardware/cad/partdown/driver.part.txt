@@ -1,0 +1,15 @@
+partdown 3
+part "Motor driver" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#7a2f3a"
+  bought
+  mass 2 g
+  designation "DRV8833 dual motor driver module"
+  // rough: 18 x 16 mm module, held with double-sided tape.
+  sketch board_plan on xy { outline = rect(18 mm, 16 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on board.top { chip = rect(5 mm, 6.4 mm) }
+  chip = extrude(chip_plan, 1.2 mm)
+  color chip "#22262a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

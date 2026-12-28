@@ -1,5 +1,18 @@
-build/
-managed_components/
-sdkconfig
-dependencies.lock
-.ninja*
+# build output
+tools/**/build/
+tools/video/out/
+tools/video/model.*
+tools/video/web/model.*
+tools/video/music.wav
+tools/video/list.txt
+tools/video/st_*.jpg
+package-lock.json
+node_modules/
+__pycache__/
+
+# private
+secrets.h
+
+# system
+.DS_Store
+Thumbs.db

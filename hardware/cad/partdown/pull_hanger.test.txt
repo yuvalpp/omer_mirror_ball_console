@@ -1,0 +1,61 @@
+{
+ "title": "משיכה במתלה",
+ "format": "5.159",
+ "target": 3,
+ "body": "hanger",
+ "inputs": [
+  "ball.mass < 0.6 kg",
+  "abs(drum.line_r - 40 mm) < 1 mm",
+  "abs(drum.pulley_y - 26 mm) < 1 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dquxzqm2166136261;axis=z;parts=2exv5,2,1 4iv5w,5,0 5ys6e,4,1 7n5jg,1,1 991gl,1,0 a11eh,1,0 ac20g,1,1 b5uka,1,1 czyni,25,18 dc0pe,1,1 eelpg,1,0 n8vp9,1,1 nvdmf,1,1 o5693,1,0 ojxsz,1,1 wiyr7,3,3 xl76m,1,0 z4rq9,2,1;2exv5:contact=-53.7,46.5,35.3,46.5 -56.8,37.9,-56.8,-43.6 -49.1,-11.5,-46.5,-11.5;5ys6e:contact=-53.7,46.5,-4,4 -56.8,37.9,-4,4 -49.1,-11.5,-12,-11.5;7n5jg:contact=-53.7,46.5,-53.7,46.5 -56.8,37.9,-56.8,37.9 -49.1,-11.5,-49.1,-11.5;ac20g:contact=-53.7,46.5,-53.7,46.5 -56.8,37.9,-56.8,37.9 -49.1,-11.5,-33.8,-14.8;b5uka:contact=-53.7,46.5,-53.7,46.5 -56.8,37.9,-56.8,37.9 -49.1,-11.5,-34.6,-11.5;czyni:contact=-53.7,46.5,-49.9,2.1,9.2,46.5 -56.8,37.9,-56.8,-9.7,-2.4,31.6 -49.1,-11.5,-41.5,-30.1,-21.6,-11.5;dc0pe:contact=-53.7,46.5,-13.2,17 -56.8,37.9,-2.5,2.5 -49.1,-11.5,-40.3,-35.7;n8vp9:contact=-53.7,46.5,-53.7,46.5 -56.8,37.9,-56.8,37.5 -49.1,-11.5,-40.6,-21.4;nvdmf:contact=-53.7,46.5,-53.7,46.5 -56.8,37.9,-56.8,37.9 -49.1,-11.5,-49.1,-33;ojxsz:contact=-53.7,46.5,-53.7,46.5 -56.8,37.9,-56.8,37.9 -49.1,-11.5,-43,-11.5;wiyr7:contact=-53.7,46.5,-49.6,-4.5,38,-35.5,9.6,42 -56.8,37.9,-52.9,16.4,19,-42.4,26.9,33 -49.1,-11.5,-37.3,-37.3,-37.3,-23.3,-23.3,-23.3;z4rq9:contact=-53.7,46.5,32.1,46.5 -56.8,37.9,-56.8,-40.3 -49.1,-11.5,-15.3,-11.5;ojxsz:material=PETG;n8vp9:material=PETG;czyni:material=304 stainless;dc0pe:material=PETG;nvdmf:material=Glass on plastic;7n5jg:material=PETG;ball.mass < 0.6 kg @ ball.mass:g1:300 @ ball.mass < 600=true;abs(drum.line_r - 40 mm) < 1 mm @ drum.line_r:mm1:40 @ abs(drum.line_r-40) < 1=true;abs(drum.pulley_y - 26 mm) < 1 mm @ drum.pulley_y:mm1:26 @ abs(drum.pulley_y-26) < 1=true;ojxsz:layout=36700,0,0,0,-21.5,100.2,94.6,37.6;nvdmf:layout=43900,0,0,0,-142.4,100.2,94.6,37.6;7n5jg:layout=38400,0,0,0,-40.5,100.2,94.6,37.6;making=1mm2wis;weighed=c12f68,qhhciq;#=127zqsw",
+  "touches": "0=1;0:ojxsz=1;0:n8vp9=1;0:czyni=0.87;0:dc0pe=1;0:nvdmf=1;0:7n5jg=1;1=1;1:ojxsz=1;1:n8vp9=1;1:dc0pe=1;1:nvdmf=1;1:7n5jg=1;2=1;2:ojxsz=0.27;2:nvdmf=1;2:7n5jg=1;3=1;3:ojxsz=0.27;3:nvdmf=1;3:7n5jg=1",
+  "strength": "formed=",
+  "answer": "source=dquxzqm2166136261;axis=z;solid=1934303128;strength=752591957;up=[0,0,1];asked=103136140;seconds=14"
+ },
+ "partBox": [
+  [-53.69,-56.84,-49.1],
+  [46.49,37.9,-11.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "פין א",
+   "faces": [
+    "pin_hole hole [-1,0,0] from [9.01,-2.69,-40.9] to [17.8,2.69,-35.5] 0t7z-s0yb-278-2xtn-@84p7"
+   ]
+  },
+  {
+   "name": "פין ב",
+   "faces": [
+    "pin_hole hole [-1,0,0] from [-13.6,-2.7,-40.9] to [-9.01,2.7,-35.5] 0t7z-m3x4-255-2xtn-@84p7"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "חוט 1",
+   "faces": [
+    "line_holes hole [0,0,1] from [39.2,30.6,-49.1] to [40.8,32.2,-42.1] 0t7z-s09d-314-s1u6-gpzb-@85c7",
+    "line_holes_b hole [0,0,1] from [36.05,28.13,-49.1] to [37.65,29.73,-42.1] 0t7z-s09d-314-a7b5-ztfo-@3npa",
+    "line_holes_c hole [0,0,1] from [32.91,25.66,-49.1] to [34.51,27.26,-42.1] 0t7z-s09d-314-dche-rgve-@vy3p"
+   ],
+   "force": [0,0,"30 N"],
+   "supports": false
+  },
+  {
+   "name": "חוט 2",
+   "faces": [
+    "line_holes hole [0,0,1] from [-47.99,18.14,-49.1] to [-46.39,19.74,-42.1] 0t7z-nq4e-314-gpzb-n2sl-@wxdx",
+    "line_holes_b hole [0,0,1] from [-44.28,16.65,-49.1] to [-42.68,18.25,-42.1] 0t7z-nq4e-314-ztfo-whgl-@wgm8",
+    "line_holes_c hole [0,0,1] from [-40.57,15.16,-49.1] to [-38.97,16.76,-42.1] 0t7z-nq4e-314-rgve-rrbi-@uh2f"
+   ],
+   "force": [0,0,"30 N"],
+   "supports": false
+  }
+ ]
+}

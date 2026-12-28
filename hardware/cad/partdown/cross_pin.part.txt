@@ -1,0 +1,13 @@
+partdown 3
+part "Cross pin" {
+  material "PETG"
+  color "#d9603b"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.12 mm), material "ABS"
+  // Printed lying down, so the layers run along it. A flat keeps it on the bed.
+  sketch plan on xy(-13.2 mm) { outline = circle(d: 5 mm) - rect(6 mm, 2 mm, center: [0, -3.1 mm]) }
+  pin = extrude(plan, 30.2 mm)
+  screw_way = hole(place(origin: [0, 4 mm, 13 mm], z: [0, 1, 0]), at: [0, 0], d: 3.4 mm)
+  frame print_bed = place(pin.front, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

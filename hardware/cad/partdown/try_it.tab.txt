@@ -1,0 +1,376 @@
+{
+ "title": "Try it",
+ "about": "הורדה וסיבוב עם שני מנועים",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "living_room",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "2.5 m"
+  ],
+  "flexible": [
+   "gear_a",
+   "gear_b",
+   "drum"
+  ],
+  "finish": {
+   "ball": "metal"
+  }
+ },
+ "joints": {
+  "lift": {
+   "friction": "0.3 N·m",
+   "sound": "motor"
+  },
+  "turn": {
+   "friction": "0.1 N·m",
+   "sound": "motor"
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "drum",
+     0,
+     0,
+     "-24.9 mm"
+    ],
+    [
+     "pulley_frame",
+     "40 mm",
+     "31.4 mm",
+     "-30.3 mm"
+    ],
+    [
+     "hanger",
+     "40 mm",
+     "31.4 mm",
+     "-45 mm"
+    ]
+   ],
+   "winds": {
+    "joint": "lift",
+    "d": "80 mm",
+    "way": -1
+   },
+   "length": "120 mm",
+   "color": "#eef2f4",
+   "d": "1.2 mm"
+  },
+  {
+   "path": [
+    [
+     "drum",
+     0,
+     0,
+     "-24.9 mm"
+    ],
+    [
+     "pulley_frame",
+     "-47.19 mm",
+     "18.94 mm",
+     "-30.3 mm"
+    ],
+    [
+     "hanger",
+     "-47.19 mm",
+     "18.94 mm",
+     "-45 mm"
+    ]
+   ],
+   "winds": {
+    "joint": "lift",
+    "d": "80 mm",
+    "way": -1
+   },
+   "length": "120 mm",
+   "color": "#eef2f4",
+   "d": "1.2 mm"
+  },
+  {
+   "path": [
+    [
+     "drum",
+     0,
+     0,
+     "-24.9 mm"
+    ],
+    [
+     "pulley_frame",
+     "7.19 mm",
+     "-50.34 mm",
+     "-30.3 mm"
+    ],
+    [
+     "hanger",
+     "7.19 mm",
+     "-50.34 mm",
+     "-45 mm"
+    ]
+   ],
+   "winds": {
+    "joint": "lift",
+    "d": "80 mm",
+    "way": -1
+   },
+   "length": "120 mm",
+   "color": "#eef2f4",
+   "d": "1.2 mm"
+  }
+ ],
+ "camera": {
+  "from": [
+   "28 deg",
+   "-9 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "2.27 m"
+  ],
+  "span": "880 mm"
+ },
+ "scenes": [
+  {
+   "title": "הורדה וסיבוב",
+   "duration": "26 s",
+   "expect": [
+    "joint of lift over 285 deg",
+    "turns of turn over 0.8"
+   ],
+   "inputs": [
+    "abs(drum.line_r - 40 mm) < 1 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "9 s",
+     "drive": "lift",
+     "to": "290 deg",
+     "hand": false,
+     "button": "להוריד ולסובב"
+    },
+    {
+     "t": "10.5 s",
+     "for": "15 s",
+     "drive": "turn",
+     "to": "360 deg",
+     "hand": false
+    }
+   ]
+  },
+  {
+   "title": "מבט פנימה",
+   "duration": "19 s",
+   "expect": [
+    "joint of lift over 285 deg",
+    "turns of turn over 0.4"
+   ],
+   "inputs": [
+    "abs(drum.line_r - 40 mm) < 1 mm"
+   ],
+   "camera": {
+    "from": [
+     "-18 deg",
+     "15 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "2.44 m"
+    ],
+    "span": "360 mm"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "shell",
+     "opacity": 0.08
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "base",
+     "opacity": 0.25
+    },
+    {
+     "t": "1 s",
+     "for": "8 s",
+     "drive": "lift",
+     "to": "290 deg",
+     "hand": false,
+     "button": "להוריד"
+    },
+    {
+     "t": "10 s",
+     "for": "8 s",
+     "drive": "turn",
+     "to": "180 deg",
+     "hand": false,
+     "button": "לסובב"
+    }
+   ]
+  },
+  {
+   "title": "מופע אור",
+   "duration": "22 s",
+   "expect": [
+    "joint of lift over 285 deg"
+   ],
+   "inputs": [
+    "abs(drum.line_r - 40 mm) < 1 mm"
+   ],
+   "place": null,
+   "floor": {
+    "material": "wood",
+    "z": 0
+   },
+   "room": {
+    "size": [
+     "4 m",
+     "4 m",
+     "2.5 m"
+    ],
+    "at": [
+     0,
+     "-0.6 m"
+    ],
+    "color": "#d8d4cc"
+   },
+   "design": {
+    "finish": {
+     "ball": "mirror"
+    }
+   },
+   "props": {
+    "spot_a": {
+     "fixed": true,
+     "at": [
+      "-1.5 m",
+      "-1.6 m",
+      "1.1 m"
+     ],
+     "shapes": [
+      {
+       "cylinder": [
+        "110 mm",
+        "160 mm"
+       ],
+       "turn": [
+        0,
+        "60 deg",
+        "42 deg"
+       ],
+       "color": "#3a3d42"
+      }
+     ]
+    },
+    "spot_b": {
+     "fixed": true,
+     "at": [
+      "1.5 m",
+      "-1.6 m",
+      "1.1 m"
+     ],
+     "shapes": [
+      {
+       "cylinder": [
+        "110 mm",
+        "160 mm"
+       ],
+       "turn": [
+        0,
+        "-60 deg",
+        "-42 deg"
+       ],
+       "color": "#3a3d42"
+      }
+     ]
+    }
+   },
+   "lights": {
+    "cyan": {
+     "on": "spot_a",
+     "lm": 900,
+     "color": "#58e0e8",
+     "toward": [
+      0.62,
+      0.66,
+      0.42
+     ],
+     "beam": "10 deg"
+    },
+    "pink": {
+     "on": "spot_b",
+     "lm": 900,
+     "color": "#ff7ac0",
+     "toward": [
+      -0.62,
+      0.66,
+      0.42
+     ],
+     "beam": "10 deg"
+    }
+   },
+   "electronics": {
+    "loop": {
+     "rayTraced": "on > 0"
+    }
+   },
+   "camera": {
+    "from": [
+     "14 deg",
+     "2 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "1.85 m"
+    ],
+    "span": "2 m"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "set": "on",
+     "to": 1,
+     "button": "להדליק"
+    },
+    {
+     "t": "0.5 s",
+     "for": "7 s",
+     "drive": "lift",
+     "to": "290 deg",
+     "hand": false,
+     "button": "להוריד ולסובב"
+    },
+    {
+     "t": "8 s",
+     "for": "12 s",
+     "drive": "turn",
+     "to": "288 deg",
+     "hand": false
+    },
+    {
+     "t": "21 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 0,
+     "button": "לכבות"
+    }
+   ]
+  }
+ ],
+ "floor": {
+  "z": 0
+ }
+}

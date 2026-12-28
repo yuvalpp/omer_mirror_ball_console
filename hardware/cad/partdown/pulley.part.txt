@@ -1,0 +1,14 @@
+partdown 3
+part "Pulley" {
+  use s = part("drum.part")
+  material "PETG"
+  color "#ece8df"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print(walls: 5, infill: 100, layer: 0.12 mm), material "ABS"
+  // Turns on the smooth part of an M3 screw. A drop of silicone grease helps.
+  let r = s.wheel_r
+  sketch half on xz { wheel = polygon([[1.7 mm, -2 mm], [7 mm, -2 mm], [7 mm, -1.7 mm], [r, -0.3 mm], [r, 0.3 mm], [7 mm, 1.7 mm], [7 mm, 2 mm], [1.7 mm, 2 mm]]) }
+  wheel = revolve(half, axis: y)
+  frame print_bed = place(wheel.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

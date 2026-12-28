@@ -1,0 +1,23 @@
+﻿#,פריט,כמות בתכנון,להזמין,קישור,מה לבחור בדף,מצב,מחיר משוער ב-$,הוזמן,מה לבדוק,חיפוש חלופי
+12,מנוע N20 עם אנקודר,2,2,https://www.aliexpress.us/item/3256807284283899.html,"71RPM, גרסת 6V",להזמין,12.5,False,"ציר D בקוטר 3 מ״מ, כבל 6 גידים, אנקודר שעובד ב-3.3V. לבחור לפי 71RPM ולא לפי יחס",https://www.aliexpress.com/w/wholesale-n20-gear-motor-with-encoder.html
+14,דרייבר DRV8833,1,1,https://www.aliexpress.us/item/3256807449121705.html,2PCS,להזמין,2.48,False,"צריך לוח אחד, השני רזרבה",https://www.aliexpress.com/w/wholesale-drv8833-module.html
+22,מטען USB 5V 2A,1,1,https://www.aliexpress.com/i/32723120029.html,"תקע EU, יציאת USB-A",להזמין,9.98,False,"מטען טלפון תקני מהבית, 5V 2A עם USB-A, מתאים באותה מידה",https://www.aliexpress.com/w/wholesale-ugreen-18w.html
+15,בורג M3×12,25,1,https://www.aliexpress.us/item/3256812443294926.html,"M3 50pcs, אורך 12mm",להזמין,1.09,False,חבילה של 50. ראש עדשה בלבד: ראש גלילי גבוה מתחכך במתלה,https://www.aliexpress.com/w/wholesale-ISO7380-screws.html
+20,חוט הרמה קלוע,3 מ׳,1,https://www.aliexpress.us/item/3256811955996323.html,150m-X8-0.5mm,להזמין,,False,"חוזק של לפחות 45LB, שהם כ-20 ק״ג. השאריות מחליפות אזיקונים",https://www.aliexpress.com/w/wholesale-braided-fishing-line.html
+21,כבל אבטחה מניילון,0.6 מ׳,1,https://m.aliexpress.com/item/32601664812.html,"קוטר 2 מ״מ, ניילון, שחור",להזמין,,False,חדש: מחליף את ה-Dyneema שבבית. חייב להיות כתוב חוזק של לפחות 45 ק״ג או 100LB. לא כתוב? לא לקנות,https://www.aliexpress.com/w/wholesale-2mm-nylon-paracord-100lb.html
+25,גומי עגול 1 מ״מ,15 ס״מ,1,https://www.aliexpress.com/w/wholesale-1mm-round-elastic-cord.html,"1mm, הגליל הקצר ביותר",להזמין,,False,חדש. גומי תפירה מהבית מתאים,
+13,לוח ESP32 DevKit,1,1,https://www.aliexpress.us/item/3256807630806447.html,CP2102-30Pin,יש בבית,5.27,False,למדוד אורך ורוחב לפני הדפסת הבסיס. במודל 52×28 מ״מ,https://www.aliexpress.com/w/wholesale-esp32-devkit-v1-30pin.html
+23,כבל USB-A לשני חוטים,1,1,https://www.aliexpress.us/item/3256809214470352.html,"USB-A 2-wire, 200cm שחור",יש בבית,0.99,False,"באורך עד השקע, ולזרם של 2A",https://www.aliexpress.com/w/wholesale-usb-a-male-2-wire-cable.html
+24,קבל 470µF,1,1,https://www.aliexpress.com/w/wholesale-470uf-16v-capacitor.html,"16V, קוטר 8 מ״מ",יש בבית,,False,10V ומעלה,
+16,בורג תקרה 4×45,4,1,https://www.aliexpress.us/item/3256807031886307.html,"M4-20pcs, אורך 45mm",יש בבית,,False,"ראש שטוח מתחת, לא ראש קוני",https://www.aliexpress.com/w/wholesale-truss-head-wood-screw-m4.html
+17,דסקית M4 גדולה,5,1,https://www.aliexpress.com/item/4001118619071.html,M4 25PCS,יש בבית,,False,"חמש ולא ארבע. קוטר חיצוני 12 מ״מ, עובי 1 מ״מ",https://www.aliexpress.com/w/wholesale-DIN9021-M4-washer.html
+18,דיבל 6×30,4,1,https://www.aliexpress.com/w/wholesale-6x30-nylon-wall-plug.html,6x30mm,יש בבית,,False,לתקרת בטון בלבד,
+19,כדור מראות 200 מ״מ,1,1,https://www.aliexpress.us/item/3256807459983797.html,20Cm silver,יש בבית,,False,עין מתכת שעומדת ב-20 ק״ג,https://www.aliexpress.com/w/wholesale-mirror-ball-20cm.html
+–,חוטי סיליקון,2 סוגים,1,https://www.aliexpress.com/w/wholesale-26awg-silicone-wire-kit.html,"26AWG בכמה צבעים, ומעט 22AWG לקו ה-5V",יש בבית,,False,"קוטר חיצוני עד 1.5 מ״מ, כדי להיכנס לתפסנים",
+–,שרוול מתכווץ וסרט בידוד,1,1,https://www.aliexpress.com/w/wholesale-heat-shrink-tube-kit.html,1.5 עד 5 מ״מ,יש בבית,,False,סרט הבידוד עוטף את הדרייבר,
+–,גריז סיליקון,1,1,https://www.aliexpress.com/w/wholesale-silicone-grease.html,שפופרת קטנה,יש בבית,,False,לא גריז על בסיס נפט,
+"1–11, 26",פילמנט PETG או ABS,470 גרם,1,https://www.aliexpress.com/w/wholesale-petg-filament-1.75.html,"1 ק״ג, 1.75 מ״מ",יש בבית,,False,"לכל החלקים המודפסים, עם רזרבה",
+א1,ספק אטום 230V ל-5V,1,1,https://www.aliexpress.com/w/wholesale-5v-2a-waterproof-led-driver-ip67.html,"5V 2A, גוף פלסטיק סגור עם חוטים",רק אם אין שקע,,False,מחליף את 22. חייב סימן בידוד כפול ותו תקן אמיתי. ספק זול בלי תקן: לא לקנות. חשמלאי בלבד,
+א2,קופסת חיבורים סגורה,1,1,https://www.aliexpress.com/w/wholesale-junction-box-100x100x50.html,100x100x50mm,רק אם אין שקע,,False,"לספק א1, בתקרה, מחוץ למכשיר",
+–,פנס ספוט צר,1,1,https://www.aliexpress.us/item/3256806526801612.html,"תקע EU, 220V",אופציונלי,,False,לוודא שהוא עובד גם בלי בקר DMX,https://www.aliexpress.com/w/wholesale-10w-led-pinspot.html
+–,ירדו מהרשימה,,,,"סביבול, עוגן שטוח, אזיקונים, סרט דו-צדדי",לא צריך,,False,הסליל המודפס (11) מחליף את הסביבול והעוגן,

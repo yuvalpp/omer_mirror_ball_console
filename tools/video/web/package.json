@@ -1,0 +1,10 @@
+{
+  "name": "orbit-video",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/heebo": "^6.0.0",
+    "puppeteer-core": "^26.3.0",
+    "three": "0.170.0"
+  }
+}

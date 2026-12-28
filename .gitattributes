@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.step binary
+*.stl binary
+*.3mf binary
+*.pdf binary
+*.png binary
+*.gif binary
+*.jpg binary
+*.mp4 binary
+*.xlsx binary
+*.blend binary

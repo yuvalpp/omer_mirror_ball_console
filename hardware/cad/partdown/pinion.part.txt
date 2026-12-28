@@ -1,0 +1,17 @@
+partdown 3
+part "Motor gear" {
+  use s = part("drum.part")
+  material "PETG"
+  color "#d8a23c"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.12 mm), material "ABS"
+  param at = -50 deg in -180..180 deg "Angle round the main gear"
+  let teeth = s.pinion_teeth
+  sketch plan on xy { outline = gear(teeth, module: 1 mm, backlash: 0.25 mm, turn: 180 deg - 180 deg / teeth + at * (1 + s.teeth / teeth)) - (circle(d: 3.1 mm) - rect(4 mm, 2 mm, center: [0, 2.05 mm])) }
+  wheel = extrude(plan, 6 mm)
+  // This hub rests on the gearbox, so the gear can't slide down its shaft into the drum's gear.
+  sketch hub_plan on xy(-1.1 mm) { hub = circle(d: 9 mm) - circle(d: 6 mm) }
+  hub = extrude(hub_plan, 1.2 mm)
+  frame print_bed = place(wheel.top, at: [0, 0])
+  frame axis_line = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

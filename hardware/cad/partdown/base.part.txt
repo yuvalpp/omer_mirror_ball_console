@@ -1,0 +1,141 @@
+partdown 3
+part "Base" {
+  use s = part("drum.part")
+  material "PETG"
+  color "#d9dcda"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "ABS"
+  param esp_length = 52 mm in 48..58 mm "ESP32 board length"
+  param esp_height = 28.4 mm in 25..29 mm "ESP32 board width"
+  let p = formula(r, a, is: [r * cos(a), r * sin(a)])
+  let arc_window = formula(r, a, b, w, is: stroke([r * cos(a), r * sin(a)], arc([r * cos(b), r * sin(b)], through: [r * cos((a + b) / 2), r * sin((a + b) / 2)]), width: w))
+  // Everything that stays still is this one print: plate, bearing seat, motor sockets, board posts.
+  sketch plan on xy(-4 mm) {
+    disc = circle(r: 95.8 mm)
+    inner = round(arc_window(47 mm, 12 deg, 48 deg, 12 mm), 4 mm)
+    big_a = round(arc_window(71 mm, -22 deg, 26 deg, 16 mm), 5 mm)
+    big_b = round(arc_window(71 mm, 57 deg, 107 deg, 16 mm), 5 mm)
+    outline = disc - spin(inner, count: 6) - big_a - big_b
+  }
+  plate = extrude(plan, 4 mm)
+  // Cone seat: the turning part hangs in it, centers itself, and needs no ball bearing.
+  sketch ring_half on xz { ring = polygon([[28 mm, -3 mm], [37 mm, -3 mm], [37 mm, -4.5 mm], [34 mm, -7.5 mm], [24 mm, -7.5 mm], [24 mm, -3 mm]]) }
+  ring = revolve(ring_half, axis: y)
+  sketch seat_half on xz { seat = polygon([[0, 1 mm], [31.5 mm, 1 mm], [31.5 mm, -2 mm], [26 mm, -7.5 mm], [26 mm, -9 mm], [0, -9 mm]]) }
+  seat = cut(seat_half, axis: y)
+  // Two motor sockets. Each motor slides up from below and one screw clamps it.
+  sketch tower_a_plan on xy(-36 mm) { block = turn(rect(23.8 mm, 29 mm, center: [72.1 mm, 0], corner: 2 mm), s.motor_a) }
+  tower_a = extrude(tower_a_plan, 32.5 mm)
+  sketch tower_b_plan on xy(-43 mm) { block = turn(rect(23.8 mm, 29 mm, center: [72.1 mm, 0], corner: 2 mm), s.motor_b) }
+  tower_b = extrude(tower_b_plan, 39.5 mm)
+  let gear_room = formula(a, is: turn(circle(r: 12 mm, center: [67 mm, 0]) + rect(14 mm, 24 mm, center: [60 mm, 0]), a))
+  let gear_room_flat = formula(a, is: turn(rect(24 mm, 24 mm, center: [67 mm, 0], corner: 1 mm), a))
+  let motor_room = formula(a, is: turn(rect(10.4 mm, 12.4 mm, center: [67 mm, 0], corner: 0.4 mm), a))
+  sketch room_a on xy(-4 mm) { room = gear_room(s.motor_a) }
+  gear_a = cut(room_a, depth: 10.9 mm)
+  sketch room_b on xy(-4 mm) { room = gear_room(s.motor_b) }
+  gear_b = cut(room_b, depth: 17.5 mm)
+  // 45 degree shoulders, so the sockets print without supports.
+  sketch wide_a on xy(-14.8 mm) { room = gear_room_flat(s.motor_a) }
+  sketch tight_a on xy(-21.4 mm) { room = motor_room(s.motor_a) }
+  shoulder_a = cut(loft: [wide_a, tight_a])
+  sketch wide_b on xy(-21.4 mm) { room = gear_room_flat(s.motor_b) }
+  sketch tight_b on xy(-28 mm) { room = motor_room(s.motor_b) }
+  shoulder_b = cut(loft: [wide_b, tight_b])
+  sketch socket_a on xy(-21 mm) { room = motor_room(s.motor_a) }
+  socket_a_cut = cut(socket_a, depth: 20 mm)
+  sketch socket_b on xy(-27.5 mm) { room = motor_room(s.motor_b) }
+  socket_b_cut = cut(socket_b, depth: 20 mm)
+  // Slots in front, so a motor's wide back end and wires stay free.
+  sketch slot_a on xy(-14 mm) { room = turn(rect(8 mm, 8 mm, center: [60 mm, 0]), s.motor_a) }
+  slot_a_cut = cut(slot_a, depth: 30 mm)
+  sketch slot_b on xy(-20 mm) { room = turn(rect(8 mm, 8 mm, center: [60 mm, 0]), s.motor_b) }
+  slot_b_cut = cut(slot_b, depth: 30 mm)
+  frame clamp_a = place(origin: [84.1 mm * cos(s.motor_a), 84.1 mm * sin(s.motor_a), -23.4 mm], z: [cos(s.motor_a), sin(s.motor_a), 0])
+  clamp_hole_a = hole(clamp_a, at: [0, 0], d: 2.6 mm, depth: 12.5 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.7 mm)
+  frame clamp_a2 = place(origin: [84.1 mm * cos(s.motor_a), 84.1 mm * sin(s.motor_a), -32 mm], z: [cos(s.motor_a), sin(s.motor_a), 0])
+  clamp_hole_a2 = hole(clamp_a2, at: [0, 0], d: 2.6 mm, depth: 12.5 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.7 mm)
+  frame grip_a = place(origin: [83.4 mm * cos(s.motor_a), 83.4 mm * sin(s.motor_a), -23.4 mm], z: [cos(s.motor_a), sin(s.motor_a), 0])
+  frame grip_a2 = place(origin: [83.4 mm * cos(s.motor_a), 83.4 mm * sin(s.motor_a), -32 mm], z: [cos(s.motor_a), sin(s.motor_a), 0])
+  frame clamp_b = place(origin: [84.1 mm * cos(s.motor_b), 84.1 mm * sin(s.motor_b), -30 mm], z: [cos(s.motor_b), sin(s.motor_b), 0])
+  clamp_hole_b = hole(clamp_b, at: [0, 0], d: 2.6 mm, depth: 12.5 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.7 mm)
+  frame clamp_b2 = place(origin: [84.1 mm * cos(s.motor_b), 84.1 mm * sin(s.motor_b), -39 mm], z: [cos(s.motor_b), sin(s.motor_b), 0])
+  clamp_hole_b2 = hole(clamp_b2, at: [0, 0], d: 2.6 mm, depth: 12.5 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.7 mm)
+  frame grip_b = place(origin: [83.4 mm * cos(s.motor_b), 83.4 mm * sin(s.motor_b), -30 mm], z: [cos(s.motor_b), sin(s.motor_b), 0])
+  frame grip_b2 = place(origin: [83.4 mm * cos(s.motor_b), 83.4 mm * sin(s.motor_b), -39 mm], z: [cos(s.motor_b), sin(s.motor_b), 0])
+  // Two grooved posts take the ESP32 board on edge. A screw under each corner keeps it up.
+  let post_y = esp_length / 2
+  sketch post_plan on xy(-5 mm - esp_height - 7 mm) {
+    post = rect(9 mm, 9 mm, center: [82 mm, post_y + 0.8 mm], corner: 1 mm)
+    both = turn(post + mirror(post, across: x), 200 deg)
+  }
+  posts = extrude(post_plan, esp_height + 9 mm)
+  sketch groove_plan on xy(-5 mm) { groove = turn(rect(1.9 mm, esp_length + 0.6 mm, center: [82 mm, 0]), 200 deg) }
+  board_groove = cut(groove_plan, depth: 40 mm)
+  // Room for the USB plug at one end and the antenna at the other.
+  sketch usb_plan on xy(-9.5 mm) { room = turn(rect(7.1 mm, esp_length + 14 mm, center: [79.55 mm, 0]), 200 deg) }
+  usb_room = cut(usb_plan, depth: 40 mm)
+  frame stop_a = place(origin: [87 mm * cos(200 deg) - (post_y - 1.2 mm) * sin(200 deg), 87 mm * sin(200 deg) + (post_y - 1.2 mm) * cos(200 deg), -7.5 mm - esp_height], z: [cos(200 deg), sin(200 deg), 0])
+  board_stop_a = hole(stop_a, at: [0, 0], d: 2.6 mm, depth: 9.6 mm)
+  frame stop_b = place(origin: [87 mm * cos(200 deg) + (post_y - 1.2 mm) * sin(200 deg), 87 mm * sin(200 deg) - (post_y - 1.2 mm) * cos(200 deg), -7.5 mm - esp_height], z: [cos(200 deg), sin(200 deg), 0])
+  board_stop_b = hole(stop_b, at: [0, 0], d: 2.6 mm, depth: 9.6 mm)
+  // Three blocks take the shell's screws from the side.
+  sketch boss_plan on xy(-14 mm) {
+    boss = rect(13 mm, 11 mm, center: [89.2 mm, 0], corner: 1 mm)
+    all = turn(boss, 10 deg) + turn(boss, 130 deg) + turn(boss, 250 deg)
+    outline = all & circle(r: 95.6 mm)
+  }
+  bosses = extrude(boss_plan, 11 mm)
+  frame shell_a = place(origin: [96 mm * cos(10 deg), 96 mm * sin(10 deg), -9 mm], z: [cos(10 deg), sin(10 deg), 0])
+  shell_hole_a = hole(shell_a, at: [0, 0], d: 2.6 mm, depth: 11.5 mm)
+  shell_holes = spin(shell_hole_a, count: 3, about: z)
+  // Short wire clips along each motor's path to the boards. Wires press in through the slit and stay off the gears.
+  // They are short on purpose: one long channel stiffens the plate and tears off at its end.
+  frame way_b1 = place(origin: [0, 0, 0], z: [sin(155 deg), -cos(155 deg), 0], x: [cos(155 deg), sin(155 deg), 0])
+  sketch way_b1_plan on way_b1 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_b1 = revolve(way_b1_plan, axis: y, angle: 8 deg)
+  frame way_b2 = place(origin: [0, 0, 0], z: [sin(173 deg), -cos(173 deg), 0], x: [cos(173 deg), sin(173 deg), 0])
+  sketch way_b2_plan on way_b2 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_b2 = revolve(way_b2_plan, axis: y, angle: 8 deg)
+  frame way_b3 = place(origin: [0, 0, 0], z: [sin(191 deg), -cos(191 deg), 0], x: [cos(191 deg), sin(191 deg), 0])
+  sketch way_b3_plan on way_b3 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_b3 = revolve(way_b3_plan, axis: y, angle: 8 deg)
+  frame way_a1 = place(origin: [0, 0, 0], z: [sin(222 deg), -cos(222 deg), 0], x: [cos(222 deg), sin(222 deg), 0])
+  sketch way_a1_plan on way_a1 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_a1 = revolve(way_a1_plan, axis: y, angle: 8 deg)
+  frame way_a2 = place(origin: [0, 0, 0], z: [sin(240 deg), -cos(240 deg), 0], x: [cos(240 deg), sin(240 deg), 0])
+  sketch way_a2_plan on way_a2 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_a2 = revolve(way_a2_plan, axis: y, angle: 8 deg)
+  frame way_a3 = place(origin: [0, 0, 0], z: [sin(258 deg), -cos(258 deg), 0], x: [cos(258 deg), sin(258 deg), 0])
+  sketch way_a3_plan on way_a3 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_a3 = revolve(way_a3_plan, axis: y, angle: 8 deg)
+  frame way_a4 = place(origin: [0, 0, 0], z: [sin(276 deg), -cos(276 deg), 0], x: [cos(276 deg), sin(276 deg), 0])
+  sketch way_a4_plan on way_a4 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_a4 = revolve(way_a4_plan, axis: y, angle: 8 deg)
+  frame way_a5 = place(origin: [0, 0, 0], z: [sin(294 deg), -cos(294 deg), 0], x: [cos(294 deg), sin(294 deg), 0])
+  sketch way_a5_plan on way_a5 { walls = polygon([[61.8 mm, -3.5 mm], [63.2 mm, -3.5 mm], [63.2 mm, -9 mm], [66 mm, -11.8 mm], [66 mm, -13.8 mm], [61.8 mm, -9.6 mm]]) + polygon([[72.6 mm, -3.5 mm], [71.2 mm, -3.5 mm], [71.2 mm, -9 mm], [68.4 mm, -11.8 mm], [68.4 mm, -13.8 mm], [72.6 mm, -9.6 mm]]) }
+  clip_a5 = revolve(way_a5_plan, axis: y, angle: 8 deg)
+  // Cable anchor: a tie of lifting line through this loop takes any pull on the supply cable, not the solder joints.
+  sketch tie_plan on xy(-11 mm) { tie = turn(rect(8 mm, 9 mm, center: [86 mm, 0], corner: 1 mm), 238 deg) }
+  tie = extrude(tie_plan, 8 mm)
+  frame tie_side = place(origin: [86 mm * cos(238 deg) - 5 mm * sin(238 deg), 86 mm * sin(238 deg) + 5 mm * cos(238 deg), -7 mm], z: [-sin(238 deg), cos(238 deg), 0], x: [cos(238 deg), sin(238 deg), 0])
+  sketch tie_hole on tie_side { slot = rect(4.4 mm, 2.4 mm) }
+  tie_way = cut(tie_hole, depth: 11 mm)
+  // Thick pads where the ceiling screws bear.
+  sketch pad_plan on xy(-8.5 mm) { pads = circle(d: 20 mm, center: p(84 mm, 40 deg)) + circle(d: 20 mm, center: p(84 mm, 160 deg)) + circle(d: 20 mm, center: p(84 mm, 280 deg)) }
+  pads = extrude(pad_plan, 5 mm)
+  // Three ceiling screws, reached from below before the shell goes on.
+  ceiling_screws = hole(plate.top, at: [p(84 mm, 40 deg), p(84 mm, 160 deg), p(84 mm, 280 deg)], d: 4.6 mm)
+  frame print_bed = place(plate.top, at: [0, 0])
+  frame ceiling_seats = spin(place(origin: [84 mm * cos(40 deg), 84 mm * sin(40 deg), -8.5 mm], z: [0, 0, 1]), count: 3, about: z)
+  frame ceiling_heads = spin(place(origin: [84 mm * cos(40 deg), 84 mm * sin(40 deg), -9.5 mm], z: [0, 0, 1]), count: 3, about: z)
+  frame cord_low = place(origin: [0, 0, -8.2 mm], z: [0, 0, 1])
+  frame cord_head = place(origin: [0, 0, -9.2 mm], z: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat_a = place(origin: [s.motor_r * cos(s.motor_a), s.motor_r * sin(s.motor_a), -15.5 mm], z: [0, 0, 1], x: [cos(s.motor_a), sin(s.motor_a), 0])
+  frame seat_b = place(origin: [s.motor_r * cos(s.motor_b), s.motor_r * sin(s.motor_b), -22.1 mm], z: [0, 0, 1], x: [cos(s.motor_b), sin(s.motor_b), 0])
+  frame gear_seat_a = place(origin: [s.motor_r * cos(s.motor_a), s.motor_r * sin(s.motor_a), -14.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame gear_seat_b = place(origin: [s.motor_r * cos(s.motor_b), s.motor_r * sin(s.motor_b), -20.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [82 mm * cos(200 deg), 82 mm * sin(200 deg), -5 mm - esp_height / 2], z: [-cos(200 deg), -sin(200 deg), 0], x: [-sin(200 deg), cos(200 deg), 0])
+  frame driver_spot = place(origin: [68 mm * cos(203 deg), 68 mm * sin(203 deg), -4 mm], z: [0, 0, -1], x: [-sin(203 deg), cos(203 deg), 0])
+}

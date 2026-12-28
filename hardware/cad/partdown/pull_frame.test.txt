@@ -1,0 +1,97 @@
+{
+ "title": "משיכה בגלגלות (edited)",
+ "format": "5.160",
+ "target": 3,
+ "body": "pulley_frame",
+ "inputs": [
+  "ball.mass < 0.6 kg",
+  "abs(drum.line_r - 40 mm) < 1 mm",
+  "abs(drum.pulley_y - 26 mm) < 1 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dquxzqm2166136261;axis=z;parts=2exv5,2,1 4iv5w,5,0 5ys6e,4,0 7n5jg,1,1 991gl,1,0 a11eh,1,0 ac20g,1,1 b5uka,1,1 czyni,25,12 dc0pe,1,1 e9ca9,1,1 eelpg,1,0 nvdmf,1,1 o5693,1,0 ojxsz,1,1 wiyr7,3,3 xl76m,1,0 z4rq9,2,0;2exv5:contact=-55.3,49,35.3,49 -58.9,37.5,-58.9,-43.6 -40.6,-21.4,-40.6,-21.4;7n5jg:contact=-55.3,49,-55.3,49 -58.9,37.5,-58.9,37.5 -40.6,-21.4,-40.6,-21.4;ac20g:contact=-55.3,49,-55.3,49 -58.9,37.5,-58,37.5 -40.6,-21.4,-33.8,-21.4;b5uka:contact=-55.3,49,-55.3,49 -58.9,37.5,-58,37.5 -40.6,-21.4,-34.6,-21.4;czyni:contact=-55.3,49,-49.9,4.8,12.7,49 -58.9,37.5,-58.9,-13.3,-5.4,31.6 -40.6,-21.4,-40.6,-37,-26.8,-21.4;dc0pe:contact=-55.3,49,-13.2,17 -58.9,37.5,-2.5,2.5 -40.6,-21.4,-40.3,-35.7;e9ca9:contact=-55.3,49,-53.7,46.5 -58.9,37.5,-56.8,37.5 -40.6,-21.4,-40.6,-21.4;nvdmf:contact=-55.3,49,-55.3,49 -58.9,37.5,-58.9,37.5 -40.6,-21.4,-40.6,-33;ojxsz:contact=-55.3,49,-55.3,49 -58.9,37.5,-58.9,37.5 -40.6,-21.4,-40.6,-21.4;wiyr7:contact=-55.3,49,-49.6,-4.5,38,-35.5,9.6,42 -58.9,37.5,-52.9,16.4,19,-42.4,26.9,33 -40.6,-21.4,-37.3,-37.3,-37.3,-23.3,-23.3,-23.3;ojxsz:material=PETG;czyni:material=304 stainless;e9ca9:material=PETG;nvdmf:material=Glass on plastic;7n5jg:material=PETG;ac20g:material=PETG;b5uka:material=PETG;ball.mass < 0.6 kg @ ball.mass:g1:300 @ ball.mass < 600=true;abs(drum.line_r - 40 mm) < 1 mm @ drum.line_r:mm1:40 @ abs(drum.line_r-40) < 1=true;abs(drum.pulley_y - 26 mm) < 1 mm @ drum.pulley_y:mm1:26 @ abs(drum.pulley_y-26) < 1=true;ac20g:layout=13500,0,0,0,-24.3,104.3,96.4,19.2;ojxsz:layout=36700,0,0,0,-21.5,104.3,96.4,19.2;b5uka:layout=13500,0,0,0,-21.4,104.3,96.4,19.2;czyni:layout=1960,49.9,-5.6,-2.2,-24.2,104.3,96.4,19.2;e9ca9:layout=9480,0,-3.6,-9.5,-30.3,104.3,96.4,19.2;7n5jg:layout=38400,0,0,0,-40.5,104.3,96.4,19.2;making=1mm2wis;weighed=c12f68,qhhciq;#=76t4na",
+  "touches": "0=1;0:ojxsz=1;0:czyni=1;0:e9ca9=1;0:nvdmf=1;0:7n5jg=1;1=1;1:ojxsz=1;1:czyni=1;1:e9ca9=1;1:nvdmf=1;1:7n5jg=1;2=1;2:ojxsz=1;2:czyni=1;2:e9ca9=1;2:nvdmf=1;2:7n5jg=1;3=1;3:ojxsz=1;3:czyni=1;3:e9ca9=1;3:nvdmf=1;3:7n5jg=1;4=1;4:ojxsz=1;4:czyni=1;4:e9ca9=1;4:nvdmf=1;4:7n5jg=1;5=1;5:ojxsz=1;5:czyni=1;5:e9ca9=1;5:nvdmf=1;5:7n5jg=1;6=1;6:ac20g=1;6:ojxsz=1;6:b5uka=1;6:e9ca9=1;6:nvdmf=1;6:7n5jg=1;7=1;7:ac20g=1;7:ojxsz=1;7:b5uka=1;7:czyni=1;7:e9ca9=0.79;7:7n5jg=1;8=1;8:ac20g=1;8:ojxsz=1;8:b5uka=1;8:czyni=1;8:e9ca9=1;8:7n5jg=1",
+  "strength": "formed=",
+  "answer": "source=dquxzqm2166136261;axis=z;solid=3480509553;strength=752591957;up=[0,0,1];asked=3853389269;seconds=24",
+  "edges": "encsro=x -25~25 -55.87~49 median max0:-10.36 max1:19,y -25~25 -60.08~37.5 median max0:-9.68 max1:19|plate convex [0,0,1] from [-29.45,-29.22,-40.6] to [-10.36,-9.68,-34.6] 0t7z-d81n-45-92l8-ibgp-@vjdg|plate hole [0,0,1] from [-19,-19,-40.6] to [19,19,-34.6] 0t7z-lpm3-50-@hxpu;q45caf=x 40~40 42.7~48.7 near min:42.7 min:42.7,y 26~26 24.7~27.3 middle min:24.7 max:27.3,z -30.3~-30.3 -31.6~-29 middle min:-31.6 max:-29;9lgf9c=x -42.52~-42.52 -47.99~-42.74 near max:-42.74 max:-42.74,y 21.64~21.64 23.33~29.83 near min:23.33 min:23.33,z -30.3~-30.3 -31.6~-29 middle min:-31.6 max:-29"
+ },
+ "partBox": [
+  [-55.25,-58.87,-40.6],
+  [49,37.5,-21.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "בורג 1",
+   "faces": [
+    "screws flat [0,0,-1] from [16.29,8.05,-38.8] to [22.69,14.45,-38.8] 0t7z-f1jl-56-x556-bhef-@ktgy"
+   ]
+  },
+  {
+   "name": "בורג 2",
+   "faces": [
+    "screws flat [0,0,-1] from [-3.2,19.3,-38.8] to [3.2,25.7,-38.8] 0t7z-ek6p-56-dmor-wizg-@hoez"
+   ]
+  },
+  {
+   "name": "בורג 3",
+   "faces": [
+    "screws flat [0,0,-1] from [-22.69,8.05,-38.8] to [-16.29,14.45,-38.8] 0t7z-rn25-56-lvcn-bhef-@cxh0"
+   ]
+  },
+  {
+   "name": "בורג 4",
+   "faces": [
+    "screws flat [0,0,-1] from [-22.69,-14.45,-38.8] to [-16.29,-8.05,-38.8] 0t7z-mj7b-56-wizg-qipq-@e2vp"
+   ]
+  },
+  {
+   "name": "בורג 5",
+   "faces": [
+    "screws flat [0,0,-1] from [-3.2,-25.7,-38.8] to [3.2,-19.3,-38.8] 0t7z-c87e-56-x556-lvcn-@ydra"
+   ]
+  },
+  {
+   "name": "בורג 6",
+   "faces": [
+    "screws flat [0,0,-1] from [16.29,-14.45,-38.8] to [22.69,-8.05,-38.8] 0t7z-htor-56-dmor-qipq-@fzwv"
+   ]
+  },
+  {
+   "name": "רוטור",
+   "faces": [
+    "plate flat [0,0,1] from [-55.25,-58.87,-34.6] to [49,37.5,-34.6] 0t7z-lpm3-35-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-25 mm","25 mm"],
+    "y": ["-25 mm","25 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "חוט 1",
+   "faces": [
+    "axle hole [-1,0,0] from [42.7,24.7,-31.6] to [48.7,27.3,-29] 0t7z-lpm3-314-@mi2z"
+   ],
+   "through": ["40 mm","26 mm","-30.3 mm"],
+   "force": [0,"-13.5965208 N","-13.2715719 N"]
+  },
+  {
+   "name": "חוט 2",
+   "faces": [
+    "axles hole [0.5,-0.87,0] from [-47.99,23.33,-31.6] to [-42.74,29.83,-29] 0t7z-lpm3-143-@9r56"
+   ],
+   "through": ["-42.52 mm","21.64 mm","-30.3 mm"],
+   "force": ["25.98 N","15 N","-30 N"]
+  }
+ ],
+ "original": {
+  "mark": 2700842018,
+  "setup": "{\"title\":\"משיכה בגלגלות (edited)\",\"target\":3,\"partBox\":[[-55.25,-58.87,-40.6],[49,37.5,-21.4]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"בורג 1\",\"faces\":[\"screws flat [0,0,-1] from [16.29,8.05,-38.8] to [22.69,14.45,-38.8] 0t7z-f1jl-56-x556-bhef-@ktgy\"]},{\"name\":\"בורג 2\",\"faces\":[\"screws flat [0,0,-1] from [-3.2,19.3,-38.8] to [3.2,25.7,-38.8] 0t7z-ek6p-56-dmor-wizg-@hoez\"]},{\"name\":\"בורג 3\",\"faces\":[\"screws flat [0,0,-1] from [-22.69,8.05,-38.8] to [-16.29,14.45,-38.8] 0t7z-rn25-56-lvcn-bhef-@cxh0\"]},{\"name\":\"בורג 4\",\"faces\":[\"screws flat [0,0,-1] from [-22.69,-14.45,-38.8] to [-16.29,-8.05,-38.8] 0t7z-mj7b-56-wizg-qipq-@e2vp\"]},{\"name\":\"בורג 5\",\"faces\":[\"screws flat [0,0,-1] from [-3.2,-25.7,-38.8] to [3.2,-19.3,-38.8] 0t7z-c87e-56-x556-lvcn-@ydra\"]},{\"name\":\"בורג 6\",\"faces\":[\"screws flat [0,0,-1] from [16.29,-14.45,-38.8] to [22.69,-8.05,-38.8] 0t7z-htor-56-dmor-qipq-@fzwv\"]},{\"name\":\"רוטור\",\"faces\":[\"plate flat [0,0,1] from [-55.25,-58.87,-34.6] to [49,37.5,-34.6] 0t7z-lpm3-35-@69vo\"],\"rests\":true,\"between\":{\"x\":[-25,25],\"y\":[-25,25]}}],\"forces\":[{\"name\":\"חוט 1\",\"faces\":[\"axle hole [-1,0,0] from [42.7,24.7,-31.6] to [48.7,27.3,-29] 0t7z-lpm3-314-@mi2z\"],\"through\":[40,26,-30.3],\"newtons\":[0,-30,-30]},{\"name\":\"חוט 2\",\"faces\":[\"axles hole [0.5,-0.87,0] from [-47.99,23.33,-31.6] to [-42.74,29.83,-29] 0t7z-lpm3-143-@9r56\"],\"through\":[-42.52,21.64,-30.3],\"newtons\":[25.98,15,-30]}],\"madeFor\":{\"loads\":\"source=dquxzqm2166136261;axis=z;parts=2exv5,2,1 4iv5w,5,0 5ys6e,4,0 7n5jg,1,1 991gl,1,0 a11eh,1,0 ac20g,1,1 b5uka,1,1 czyni,25,12 dc0pe,1,1 e9ca9,1,1 eelpg,1,0 nvdmf,1,1 o5693,1,0 ojxsz,1,1 wiyr7,3,3 xl76m,1,0 z4rq9,2,0;2exv5:contact=-55.3,49,35.3,49 -58.9,37.5,-58.9,-43.6 -40.6,-21.4,-40.6,-21.4;7n5jg:contact=-55.3,49,-55.3,49 -58.9,37.5,-58.9,37.5 -40.6,-21.4,-40.6,-21.4;ac20g:contact=-55.3,49,-55.3,49 -58.9,37.5,-58,37.5 -40.6,-21.4,-33.8,-21.4;b5uka:contact=-55.3,49,-55.3,49 -58.9,37.5,-58,37.5 -40.6,-21.4,-34.6,-21.4;czyni:contact=-55.3,49,-49.9,4.8,12.7,49 -58.9,37.5,-58.9,-13.3,-5.4,31.6 -40.6,-21.4,-40.6,-37,-26.8,-21.4;dc0pe:contact=-55.3,49,-13.2,17 -58.9,37.5,-2.5,2.5 -40.6,-21.4,-40.3,-35.7;e9ca9:contact=-55.3,49,-53.7,46.5 -58.9,37.5,-56.8,37.5 -40.6,-21.4,-40.6,-21.4;nvdmf:contact=-55.3,49,-55.3,49 -58.9,37.5,-58.9,37.5 -40.6,-21.4,-40.6,-33;ojxsz:contact=-55.3,49,-55.3,49 -58.9,37.5,-58.9,37.5 -40.6,-21.4,-40.6,-21.4;wiyr7:contact=-55.3,49,-49.6,-4.5,38,-35.5,9.6,42 -58.9,37.5,-52.9,16.4,19,-42.4,26.9,33 -40.6,-21.4,-37.3,-37.3,-37.3,-23.3,-23.3,-23.3;ojxsz:material=PETG;czyni:material=304 stainless;e9ca9:material=PETG;nvdmf:material=Glass on plastic;7n5jg:material=PETG;ac20g:material=PETG;b5uka:material=PETG;ball.mass < 0.6 kg @ ball.mass:g1:300 @ ball.mass < 600=true;abs(drum.line_r - 40 mm) < 1 mm @ drum.line_r:mm1:40 @ abs(drum.line_r-40) < 1=true;abs(drum.pulley_y - 26 mm) < 1 mm @ drum.pulley_y:mm1:26 @ abs(drum.pulley_y-26) < 1=true;ac20g:layout=13500,0,0,0,-24.3,104.3,96.4,19.2;ojxsz:layout=36700,0,0,0,-21.5,104.3,96.4,19.2;b5uka:layout=13500,0,0,0,-21.4,104.3,96.4,19.2;czyni:layout=1960,49.9,-5.6,-2.2,-24.2,104.3,96.4,19.2;e9ca9:layout=9480,0,-3.6,-9.5,-30.3,104.3,96.4,19.2;7n5jg:layout=38400,0,0,0,-40.5,104.3,96.4,19.2;making=1mm2wis;weighed=c12f68,qhhciq;#=76t4na\",\"touches\":\"0=1;0:ojxsz=1;0:czyni=1;0:e9ca9=1;0:nvdmf=1;0:7n5jg=1;1=1;1:ojxsz=1;1:czyni=1;1:e9ca9=1;1:nvdmf=1;1:7n5jg=1;2=1;2:ojxsz=1;2:czyni=1;2:e9ca9=1;2:nvdmf=1;2:7n5jg=1;3=1;3:ojxsz=1;3:czyni=1;3:e9ca9=1;3:nvdmf=1;3:7n5jg=1;4=1;4:ojxsz=1;4:czyni=1;4:e9ca9=1;4:nvdmf=1;4:7n5jg=1;5=1;5:ojxsz=1;5:czyni=1;5:e9ca9=1;5:nvdmf=1;5:7n5jg=1;6=1;6:ac20g=1;6:ojxsz=1;6:b5uka=1;6:e9ca9=1;6:nvdmf=1;6:7n5jg=1;7=1;7:ac20g=1;7:ojxsz=1;7:b5uka=1;7:czyni=1;7:e9ca9=0.79;7:7n5jg=1;8=1;8:ac20g=1;8:ojxsz=1;8:b5uka=1;8:czyni=1;8:e9ca9=1;8:7n5jg=1\",\"edges\":\"encsro=x -25~25 -55.87~49 median max0:-10.36 max1:19,y -25~25 -60.08~37.5 median max0:-9.68 max1:19|plate convex [0,0,1] from [-29.45,-29.22,-40.6] to [-10.36,-9.68,-34.6] 0t7z-d81n-45-92l8-ibgp-@vjdg|plate hole [0,0,1] from [-19,-19,-40.6] to [19,19,-34.6] 0t7z-lpm3-50-@hxpu;q45caf=x 40~40 42.7~48.7 near min:42.7 min:42.7,y 26~26 24.7~27.3 middle min:24.7 max:27.3,z -30.3~-30.3 -31.6~-29 middle min:-31.6 max:-29;9lgf9c=x -42.52~-42.52 -47.99~-42.74 near max:-42.74 max:-42.74,y 21.64~21.64 23.33~29.83 near min:23.33 min:23.33,z -30.3~-30.3 -31.6~-29 middle min:-31.6 max:-29\"},\"format\":\"5.160\"}"
+ }
+}

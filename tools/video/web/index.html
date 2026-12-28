@@ -1,0 +1,14 @@
+<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8"><style>
+@font-face{font-family:H;font-weight:400;src:url(node_modules/@fontsource/heebo/files/heebo-hebrew-400-normal.woff2);unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:H;font-weight:400;src:url(node_modules/@fontsource/heebo/files/heebo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:H;font-weight:700;src:url(node_modules/@fontsource/heebo/files/heebo-hebrew-700-normal.woff2);unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:H;font-weight:700;src:url(node_modules/@fontsource/heebo/files/heebo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:H}
+#stage{position:relative;width:1920px;height:1080px}canvas{position:absolute;inset:0}svg,#ov{position:absolute;inset:0;width:1920px;height:1080px}
+.cap{position:absolute;right:110px;bottom:92px;width:760px;text-align:right;color:#1d2a2d}.cap h1{font-weight:700;font-size:58px;line-height:1.12;letter-spacing:-.5px}.cap p{font-weight:400;font-size:33px;line-height:1.35;margin-top:16px;color:#3b4a4d}
+#stage.dark #ov{background:radial-gradient(1200px 620px at 1560px 1010px,rgba(4,5,16,.86),rgba(4,5,16,0))}.dark .cap{color:#fff}.dark .cap p{color:#dfe3f5}
+.lab{position:absolute;font-weight:700;font-size:29px;color:#1d2a2d;white-space:nowrap;transform:translateY(-50%)}.lab.l{direction:rtl}
+#veil{position:absolute;inset:0;background:#000;opacity:0}
+</style><body><div id="stage"><svg id="sv" direction="ltr"></svg><div id="ov"></div><div id="veil"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="film.js"></script></body></html>
